@@ -107,14 +107,7 @@ class UUIDGenerator:
     """
 
     @staticmethod
-    def create_uuid(
-        version: int = 4,
-        namespace: uuid.UUID | None = None,
-        name: str | None = None,
-        a: int | None = None,
-        b: int | None = None,
-        c: int | None = None,
-    ) -> str:
+    def create_uuid(version: int = 4, namespace: uuid.UUID | None = None, name: str | None = None, a: int | None = None, b: int | None = None, c: int | None = None) -> str:
         """Return a UUID string for version 1, 3, 4, 5, 6, 7, or 8.
 
         Versions 3 and 5 require both ``namespace`` and ``name``.
@@ -146,12 +139,7 @@ class UUIDGenerator:
         return str(_uuid8(a, b, c))
 
     @staticmethod
-    def apply_format(
-        uuid_string: str,
-        format_type: str = "standard",
-        separator: str = "-",
-        length: int | None = None,
-    ) -> str:
+    def apply_format(uuid_string: str, format_type: str = "standard", separator: str = "-", length: int | None = None) -> str:
         """Apply case, separator, and optional truncation.
 
         ``format_type`` is ``standard``, ``uppercase``, ``lowercase``,
@@ -232,20 +220,8 @@ class UUIDGenerator:
                 raise UUIDGeneratorError("Length must be specified and greater than 0.")
             uuid_string = UUIDGenerator.generate_custom_uuid(custom_char_set, length)
         else:
-            uuid_string = UUIDGenerator.create_uuid(
-                version=version,
-                namespace=namespace,
-                name=name,
-                a=block_a,
-                b=block_b,
-                c=block_c,
-            )
-            uuid_string = UUIDGenerator.apply_format(
-                uuid_string,
-                format_type=format_type,
-                separator=separator,
-                length=length,
-            )
+            uuid_string = UUIDGenerator.create_uuid(version=version, namespace=namespace, name=name, a=block_a, b=block_b, c=block_c)
+            uuid_string = UUIDGenerator.apply_format(uuid_string, format_type=format_type, separator=separator, length=length)
 
         return UUIDGenerator.add_prefix_suffix(uuid_string, prefix=prefix, suffix=suffix)
 
@@ -278,11 +254,7 @@ class UUIDGenerator:
         raise UUIDGeneratorError(f"Unsupported hash algorithm: {hash_algorithm}")
 
     @staticmethod
-    def generate_unique_uuid(
-        existing_uuids: Sequence[str],
-        attempts: int = 3,
-        config: Mapping[str, Any] | None = None,
-    ) -> str:
+    def generate_unique_uuid(existing_uuids: Sequence[str], attempts: int = 3, config: Mapping[str, Any] | None = None) -> str:
         """Return a UUID that is not already in ``existing_uuids``.
 
         Raises ``UUIDGeneratorError`` when every attempt collides.

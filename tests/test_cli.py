@@ -129,12 +129,6 @@ def test_module_entry_version() -> None:
     env = os.environ.copy()
     src = str(root / "src")
     env["PYTHONPATH"] = src if not env.get("PYTHONPATH") else src + os.pathsep + env["PYTHONPATH"]
-    proc = subprocess.run(
-        [sys.executable, "-m", "lupaxa.uuid_generator", "--version"],
-        capture_output=True,
-        text=True,
-        check=False,
-        env=env,
-    )
+    proc = subprocess.run([sys.executable, "-m", "lupaxa.uuid_generator", "--version"], capture_output=True, text=True, check=False, env=env)
     assert proc.returncode == 0, proc.stderr
     assert __version__ in proc.stdout

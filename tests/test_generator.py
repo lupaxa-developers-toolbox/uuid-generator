@@ -29,9 +29,7 @@ def test_version_5_is_deterministic() -> None:
 
 def test_version_3_is_deterministic() -> None:
     expected = str(uuid.uuid3(uuid.NAMESPACE_URL, "https://example.com"))
-    got = UUIDGenerator.generate_uuid(
-        {"version": 3, "namespace": uuid.NAMESPACE_URL, "name": "https://example.com"}
-    )
+    got = UUIDGenerator.generate_uuid({"version": 3, "namespace": uuid.NAMESPACE_URL, "name": "https://example.com"})
     assert got == expected
 
 
@@ -61,9 +59,10 @@ def test_version_6_reorders_version_1(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_version_6_sorts_by_creation() -> None:
     values = [uuid.UUID(UUIDGenerator.create_uuid(version=6)) for _ in range(16)]
-    now = time.time_ns() // 100 + 0x01B21DD213814000
+    # Linux uuid1 comes from libuuid, whose clock can sit hours behind time.time_ns().
+    reference = uuid.uuid1().time
     assert all(item.version == 6 for item in values)
-    assert all(abs(_uuid6_timestamp(item) - now) < 50_000_000 for item in values)
+    assert all(abs(_uuid6_timestamp(item) - reference) < 50_000_000 for item in values)
     integers = [item.int for item in values]
     assert integers == sorted(integers)
     assert len(set(integers)) == len(integers)
@@ -91,9 +90,7 @@ def test_version_8_keeps_low_bits_only() -> None:
 
 
 def test_version_8_from_config() -> None:
-    got = UUIDGenerator.generate_uuid(
-        {"version": 8, "a": 0x12345678, "b": 0x9ABCDEF0, "c": 0x11223344}
-    )
+    got = UUIDGenerator.generate_uuid({"version": 8, "a": 0x12345678, "b": 0x9ABCDEF0, "c": 0x11223344})
     assert got == "00001234-5678-8ef0-8000-000011223344"
 
 

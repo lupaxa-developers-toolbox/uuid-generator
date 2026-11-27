@@ -61,9 +61,7 @@ UUIDGenerator.generate_uuid()
 UUIDGenerator.generate_uuid({"version": 1})
 UUIDGenerator.generate_uuid({"version": 6})
 UUIDGenerator.generate_uuid({"version": 7})
-UUIDGenerator.generate_uuid(
-    {"version": 8, "a": 0x12345678, "b": 0x9ABCDEF0, "c": 0x11223344}
-)
+UUIDGenerator.generate_uuid({"version": 8, "a": 0x12345678, "b": 0x9ABCDEF0, "c": 0x11223344})
 UUIDGenerator.generate_uuid(
     {
         "version": 5,
